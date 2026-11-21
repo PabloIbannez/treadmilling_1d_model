@@ -1,0 +1,10 @@
+# the simulation binary, built by make
+treadmilling_1d
+
+# simulation output (several GB) and generated figures and movies
+raw/
+output/
+
+# Python bytecode
+__pycache__/
+*.pyc

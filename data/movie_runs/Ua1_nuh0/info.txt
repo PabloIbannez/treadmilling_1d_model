@@ -1,0 +1,41 @@
+# 1D lattice model of FtsZ treadmilling, reservoir baths
+# lines are 'name = value'; '#' starts a comment
+
+# --- parameters
+Ua = 1
+nuh_star = 0
+dr = 0
+Ub0 = 6
+dUh = 3
+dU = 1
+No = 40
+dN = 10
+rho_plus = 0.005
+Lp = 256
+steps = 500000
+sample = 500
+equil = 0
+init_len = 41
+seed = 20260930
+rep = 1009
+snap_every = 0
+snap_max = 10000
+out = ../../results/raw/model/out_si/S4S5/kino/Ua1_nuh0
+
+# --- derived
+rho_minus = 0.01359140914
+nu_h = 0
+nu_r = 0
+mu = 0.7016826335
+nbonds_equilibrium_estimate = 48.7061
+
+# --- files
+# traj.csv: one row every 'sample' steps. x_minus, x_plus are lab
+#   positions of the terminal monomers; nbonds = x_plus - x_minus;
+#   the event counters are cumulative since step 0.
+# snapshots.bin: frames of int64 step, offset, then
+#   uint8[Lp] pol cells: 0 empty, 1 monomer, 2 monomer whose bond
+#   towards (+) is GDP. Lab position of pol cell i = i + offset.
+# summary.txt: averages over steps >= equil*steps.
+# gtp_profile.csv: GTP fraction of the k-th bond from each end
+#   (k = 0 is the terminal bond).
