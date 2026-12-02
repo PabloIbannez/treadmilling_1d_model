@@ -4,7 +4,7 @@
   S1: U_a = 5, nu_h* = 0.68     S2: U_a = 0.5, nu_h* = 0.68     S3: U_a = 1, nu_h* = 0
 
 Left, the filament on the circle of 120 monomers: each monomer is coloured by the nucleotide of its bond
-towards the (+) end, with the (-) end in blue and the (+) end in orange. Increasing positions run
+towards the (+) end, with the down (-) end in blue and the up (+) end in orange. Increasing positions run
 anticlockwise. Right, the kinogram of the same run, drawn as the time advances.
 
 DATA. The kinogram runs of scripts/run_si.sh do not store the nucleotides, so each one is repeated here with
@@ -91,7 +91,7 @@ def render(job):
     plus = ax.scatter([], [], s=85, c=PLUS, edgecolors="white", linewidths=0.8, zorder=3)
     clock = ax.text(0, 0.40, "", ha="center", va="center", fontsize=FS)
     size = ax.text(0, 0.24, "", ha="center", va="center", fontsize=FS)
-    for i, (c, s, txt) in enumerate([(MINUS, 60, "($-$) end"), (PLUS, 60, "($+$) end"),
+    for i, (c, s, txt) in enumerate([(MINUS, 60, "down end"), (PLUS, 60, "up end"),
                                      (GTP, 24, "GTP bond"), (GDP, 24, "GDP bond")]):
         y = 0.04 - 0.16 * i
         ax.scatter([-0.26], [y], s=s, c=c, lw=0)

@@ -14,7 +14,8 @@ and Movies S1-S3 from those data.
 A single filament lives on a 1D lattice, one monomer per site, and only its two ends change.
 Each end exchanges monomers with a reservoir at fixed density: the (+) end, lifted into the
 solution, with the bulk at `rho_plus`, and the (−) end, attached to the membrane, with the
-membrane monomers at `rho_minus = rho_plus·exp(Ua)`. `Ua` is the parameter `U_asym` of the
+membrane monomers at `rho_minus = rho_plus·exp(Ua)`. The paper calls them the up (u) and the down (d)
+end, so that `rho_plus` is its ρᵘ and `rho_minus` its ρᵈ. `Ua` is the parameter `U_asym` of the
 paper, the effective free energy difference between a monomer in the solution and one on the
 membrane. Every new bond holds GTP, which is hydrolysed with probability `nu_h` per Monte
 Carlo (MC) step and replaced with probability `nu_r`. A GDP bond is weaker by `dUh`.

@@ -146,8 +146,8 @@ def panel_b(fig, box, D, ua=3):
                        + [str(16 - t) for t in range(12, 17)])
     ax.set_xlabel("distance to filament end", fontsize=FS, labelpad=1)
     ax.set_ylabel("GTP proportion in bond", fontsize=FS, labelpad=1)
-    ax.text(4.2, 0.86, r"$-$ end", fontsize=FS - 1, ha="left")
-    ax.text(15.2, 0.93, r"$+$ end", fontsize=FS - 1, ha="right")
+    ax.text(4.2, 0.86, "down end", fontsize=FS - 1, ha="left")
+    ax.text(15.2, 0.93, "up end", fontsize=FS - 1, ha="right")
 
     # --- (b) length histograms -----------------------------------------------
     ax = sub(1, 0, "(b)")
