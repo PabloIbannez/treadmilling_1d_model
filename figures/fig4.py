@@ -92,7 +92,7 @@ def panel_a(fig, box, D):
     for (xt, yt, va), nu in (((3.6, -0.08 * span, "top"), 0.0),
                              ((2.3, r(2, 0.34) + 0.08 * span, "bottom"), 0.34),
                              ((0.15, r(3, 0.68), "center"), 0.68)):
-        ax.text(xt, yt, NU + f"$={nu:g}$", fontsize=FS - 1.5, color=NU_COLORS[nu],
+        ax.text(xt, yt, NU + f"$={nu:g}$", fontsize=FS - 1, color=NU_COLORS[nu],
                 ha="left", va=va)
 
     # --- right-bottom: mean length vs U_a ------------------------------------
@@ -105,7 +105,7 @@ def panel_a(fig, box, D):
     ax.set_xlabel(r"$U_{asym}$", fontsize=FS, labelpad=1)
     ax.set_ylabel(r"length $N$ (bonds)", fontsize=FS - 0.5, labelpad=2)
     ax.text(0.62, 0.12, NU + f"$={nu:g}$", transform=ax.transAxes, ha="left",
-            fontsize=FS - 1.5, color=NU_COLORS[nu])
+            fontsize=FS - 1, color=NU_COLORS[nu])
 
 
 def panel_b(fig, box, D, ua=3):
@@ -175,7 +175,7 @@ def panel_b(fig, box, D, ua=3):
     ax.set_ylabel(r"velocity distr. ($10^{-3}$)", fontsize=FS, labelpad=1)
     for k, nu in enumerate(NU_COLS):   # in the gap between the (+) and the zero peaks
         ax.text(0.52, 0.95 - 0.12 * k, NU + f"$={nu:g}$", transform=ax.transAxes,
-                fontsize=FS - 2, va="top", ha="left", color=NU_COLORS[nu])
+                fontsize=FS - 1, va="top", ha="left", color=NU_COLORS[nu])
 
 
 def main():
@@ -184,14 +184,15 @@ def main():
     import matplotlib.pyplot as plt
     plt.rcParams.update({"mathtext.fontset": "cm", "font.family": "DejaVu Sans"})
     D = M.load("fig4")
-    fig = plt.figure(figsize=(10.0, 3.9), dpi=300)
-    split = 0.52
-    panel_a(fig, (0.0, 0.0, split, 1.0), D)
-    panel_b(fig, (split, 0.0, 1 - split, 1.0), D)
-    fig.add_artist(plt.Line2D([split, split], [0, 1], color="black", lw=1.4,
+    # A above B, at the text width of the journal (153 mm), so that the fonts are printed at their size
+    fig = plt.figure(figsize=(6.02, 7.1), dpi=300)
+    split = 0.505
+    panel_a(fig, (0.0, split, 1.0, 1 - split), D)
+    panel_b(fig, (0.0, 0.0, 1.0, split), D)
+    fig.add_artist(plt.Line2D([0, 1], [split, split], color="black", lw=1.0,
                               solid_capstyle="butt"))
-    fig.text(0.005, 0.99, "A", fontsize=16, fontweight="bold", va="top")
-    fig.text(split + 0.008, 0.99, "B", fontsize=16, fontweight="bold", va="top")
+    fig.text(0.005, 0.995, "A", fontsize=14, fontweight="bold", va="top")
+    fig.text(0.005, split - 0.007, "B", fontsize=14, fontweight="bold", va="top")
     print(f"overlap check: {check_overlaps(fig, {})} problem(s)")
     P.save(fig, "fig4")
 
