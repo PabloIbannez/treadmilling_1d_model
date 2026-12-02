@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Figure S5: treadmilling against the hydrolysis rate and the nucleotide replacement rate.
 
-  (a) map of the treadmilling rate -V over (U_asym, nu_h*); dots: the nu_h* of the fastest
+  (a) map of the treadmilling rate -V_t over (U_asym, nu_h*); dots: the nu_h* of the fastest
       treadmilling at each U_asym
-  (b) V against nu_h* for a few U_asym: the hydrolysis window, which moves to faster hydrolysis
+  (b) V_t against nu_h* for a few U_asym: the hydrolysis window, which moves to faster hydrolysis
       as U_asym grows; dotted: the two nu_h* of Fig. 4
-  (c) V against U_asym at nu_h* = 0.68 for nu_r/nu_h = 0 (no exchange inside the filament), 1, 3 (the paper) and 10
-  (d) V against nu_h* at U_asym = 3 for the same four ratios
+  (c) V_t against U_asym at nu_h* = 0.68 for nu_r/nu_h = 0 (no exchange inside the filament), 1, 3 (the paper) and 10
+  (d) V_t against nu_h* at U_asym = 3 for the same four ratios
 
 DATA. (a), (b): data/grid.csv (scripts/run_grid.sh, analysis/reduce_grid.py).
 (c), (d): data/nur.csv (scripts/run_nur.sh, analysis/reduce_nur.py); drawn when present.
@@ -61,7 +61,7 @@ def main():
     axa = fig.add_axes([0.095, 0.585, 0.32, 0.375])
     cax = fig.add_axes([0.425, 0.585, 0.014, 0.375])
     axb = fig.add_axes([0.655, 0.585, 0.33, 0.375])
-    axc = fig.add_axes([0.095, 0.085, 0.345, 0.375])
+    axc = fig.add_axes([0.125, 0.085, 0.315, 0.375])
     axd = fig.add_axes([0.655, 0.085, 0.33, 0.375])
 
     # (a) the map
@@ -77,7 +77,7 @@ def main():
     axa.set_ylabel(r"$U_{asym}$", fontsize=FS)
     axa.tick_params(labelsize=FS - 1)
     cb = fig.colorbar(pm, cax=cax)
-    cb.set_label(r"$-V$ (" + UNIT + ")", fontsize=FS - 1)
+    cb.set_label(r"$-V_t$ (" + UNIT + ")", fontsize=FS - 1)
     cb.ax.tick_params(labelsize=FS - 2)
 
     # (b) the hydrolysis window
@@ -91,7 +91,7 @@ def main():
     axb.axhline(0, color="0.7", lw=0.6)
     axb.set_xscale("log")
     axb.set_xlabel(r"$\nu_h^*$", fontsize=FS)
-    axb.set_ylabel(r"$V$ (" + UNIT + ")", fontsize=FS)
+    axb.set_ylabel(r"$V_t$ (" + UNIT + ")", fontsize=FS)
     axb.legend(fontsize=FS - 2, frameon=False, loc="lower left")
 
     # (c), (d) the replacement rate
@@ -107,12 +107,12 @@ def main():
         axc.legend(fontsize=FS - 2, frameon=False, loc="lower left")
     axc.axhline(0, color="0.7", lw=0.6)
     axc.set_xlabel(r"$U_{asym}$", fontsize=FS)
-    axc.set_ylabel(r"$V$ (" + UNIT + ")", fontsize=FS)
+    axc.set_ylabel(r"$V_t$ (" + UNIT + ")", fontsize=FS)
     axc.text(1.0, 1.02, r"$\nu_h^*=0.68$", transform=axc.transAxes, ha="right", va="bottom", fontsize=FS - 1)
     axd.axhline(0, color="0.7", lw=0.6)
     axd.set_xscale("log")
     axd.set_xlabel(r"$\nu_h^*$", fontsize=FS)
-    axd.set_ylabel(r"$V$ (" + UNIT + ")", fontsize=FS)
+    axd.set_ylabel(r"$V_t$ (" + UNIT + ")", fontsize=FS)
     axd.text(1.0, 1.02, r"$U_{asym}=3$", transform=axd.transAxes, ha="right", va="bottom", fontsize=FS - 1)
 
     for ax in (axb, axc, axd):
